@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services | Smart Laundry Mart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="rainbow-stain"></div>
+<div class="bubble-container"></div>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Smart Laundry Mart</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="booking.html">Book</a>
+    <a href="loyalty.html">Rewards</a>
+    <a href="chat.html">AI Help</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<main class="page">
+  <p class="eyebrow">Services & Pricing</p>
+  <h1>Choose the service that fits your day.</h1>
+
+  <section class="card-grid">
+    <div class="service-card">
+      <h2>Self-Service Wash</h2>
+      <p>Use our IoT-connected washers and track your cycle from your phone.</p>
+      <span>From J$400</span>
+
+       <button class="service-btn"
+        onclick="selectService('Self-Service Wash', 400, 45)">
+        Book This Service
+       </button>
+    </div>
+
+    <div class="service-card">
+      <h2>Dryer</h2>
+      <p>Fast drying with alerts when your cycle is complete.</p>
+      <span>J$250 / 30 min</span>
+
+       <button class="service-btn"
+        onclick="selectService('Dryer', 250, 30)">
+        Book This Service
+       </button>
+    </div>
+
+    <div class="service-card">
+      <h2>Wash & Fold</h2>
+      <p>Drop off your laundry and let our team handle the rest.</p>
+      <span>J$350 / kg</span>
+
+       <button class="service-btn"
+        onclick="selectService('Wash & Fold', 350, 60)">
+        Book This Service
+       </button>
+
+    </div>
+
+    <div class="service-card">
+      <h2>Dry Cleaning</h2>
+      <p>Professional cleaning for shirts, suits, dresses, and delicate items.</p>
+      <span>From J$800</span>
+
+        <button class="service-btn"
+        onclick="selectService('Dry Cleaning', 800, 120)">
+        Book This Service
+       </button>
+    </div>
+  </section>
+    <div id="servicePreview" class="service-preview">
+      <h2>No service selected</h2>
+      <p>Select a service to see details.</p>
+   </div>
+</main>
+<script>
+const bubbleContainer = document.querySelector(".bubble-container");
+
+function createBubble() {
+  const bubble = document.createElement("span");
+  bubble.classList.add("bubble");
+
+  const size = Math.random() * 40 + 15;
+  bubble.style.width = size + "px";
+  bubble.style.height = size + "px";
+  bubble.style.left = Math.random() * 100 + "%";
+  bubble.style.animationDuration = Math.random() * 6 + 6 + "s";
+
+  bubbleContainer.appendChild(bubble);
+
+  setTimeout(() => {
+    bubble.remove();
+  }, 12000);
+}
+
+setInterval(createBubble, 600);
+
+document.addEventListener("click", function(e) {
+  const ripple = document.createElement("span");
+  ripple.classList.add("ripple");
+  ripple.style.left = e.clientX + "px";
+  ripple.style.top = e.clientY + "px";
+
+  document.body.appendChild(ripple);
+
+  setTimeout(() => {
+    ripple.remove();
+  }, 700);
+});
+
+const glowCards = document.querySelectorAll(
+  ".service-card, .machine-card, .reward-panel, .contact-card, .chat-window"
+);
+
+glowCards.forEach(function(card) {
+  card.addEventListener("mousemove", function(e) {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.setProperty("--x", x + "px");
+    card.style.setProperty("--y", y + "px");
+  });
+});
+</script>
+<script>
+function selectService(name, price, time) {
+
+    const service = {
+        name: name,
+        price: price,
+        time: time,
+        points: Math.floor(price / 100)
+    };
+
+    localStorage.setItem(
+        "selectedService",
+        JSON.stringify(service)
+    );
+
+    document.getElementById("servicePreview").innerHTML = `
+        <h2>${name} selected</h2>
+        <p>Price: J$${price}</p>
+        <p>Estimated time: ${time} minutes</p>
+        <p>Reward Points: ${service.points}</p>
+
+        <a href="booking.html" class="book-link">
+            Continue to Booking
+        </a>
+    `;
+}
+</script>
+</body>
+</html>
